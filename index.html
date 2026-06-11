@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoGuide AI — Smart Carbon Footprint Awareness Platform. Personalized sustainability insights and actionable recommendations.">
+  <title>EcoGuide AI | Smart Carbon Footprint Awareness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navigation -->
+  <header class="site-header" role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="#hero" class="logo" aria-label="EcoGuide AI home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        <span class="logo-text">EcoGuide <span class="logo-accent">AI</span></span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#assessment" class="nav-link">Assessment</a></li>
+        <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li>
+          <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span class="theme-icon theme-icon-light" aria-hidden="true">☀️</span>
+            <span class="theme-icon theme-icon-dark" aria-hidden="true">🌙</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+      </div>
+      <div class="container hero-content">
+        <p class="hero-badge">Smart Sustainability Assistant</p>
+        <h1 id="hero-heading" class="hero-title">
+          Understand Your Carbon Footprint.<br>
+          <span class="gradient-text">Act Smarter.</span>
+        </h1>
+        <p class="hero-subtitle">
+          EcoGuide AI goes beyond calculators — it analyzes your lifestyle, scores your impact,
+          and delivers personalized recommendations to help you live more sustainably.
+        </p>
+        <div class="hero-actions">
+          <a href="#assessment" class="btn btn-primary">Start Assessment</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+        <div class="hero-stats" role="list" aria-label="Platform highlights">
+          <div class="stat-card glass" role="listitem">
+            <span class="stat-value">3</span>
+            <span class="stat-label">Impact Categories</span>
+          </div>
+          <div class="stat-card glass" role="listitem">
+            <span class="stat-value">AI</span>
+            <span class="stat-label">Smart Insights</span>
+          </div>
+          <div class="stat-card glass" role="listitem">
+            <span class="stat-value">100</span>
+            <span class="stat-label">Eco Score Scale</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assessment Section -->
+    <section id="assessment" class="section assessment-section" aria-labelledby="assessment-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="assessment-heading" class="section-title">Carbon Footprint Assessment</h2>
+          <p class="section-desc">Tell us about your lifestyle. We'll calculate your emissions and build a personalized sustainability plan.</p>
+        </header>
+
+        <form id="assessment-form" class="assessment-form" novalidate aria-describedby="assessment-heading">
+          <!-- Transportation -->
+          <fieldset class="form-group glass">
+            <legend class="form-legend">
+              <span class="legend-icon" aria-hidden="true">🚗</span>
+              Transportation
+            </legend>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="car-km">Car travel (km/week)</label>
+                <input type="number" id="car-km" name="carKm" min="0" step="1" value="50" required aria-describedby="car-km-hint">
+                <span id="car-km-hint" class="field-hint">Average weekly distance by car</span>
+              </div>
+              <div class="form-field">
+                <label for="bus-km">Bus travel (km/week)</label>
+                <input type="number" id="bus-km" name="busKm" min="0" step="1" value="10">
+              </div>
+              <div class="form-field">
+                <label for="train-km">Train travel (km/week)</label>
+                <input type="number" id="train-km" name="trainKm" min="0" step="1" value="5">
+              </div>
+              <div class="form-field">
+                <label for="flight-km">Flight travel (km/month)</label>
+                <input type="number" id="flight-km" name="flightKm" min="0" step="1" value="0">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Home Energy -->
+          <fieldset class="form-group glass">
+            <legend class="form-legend">
+              <span class="legend-icon" aria-hidden="true">⚡</span>
+              Home Energy
+            </legend>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="electricity">Monthly electricity (kWh)</label>
+                <input type="number" id="electricity" name="electricity" min="0" step="1" value="200" required>
+              </div>
+              <div class="form-field">
+                <label for="ac-hours">AC usage (hours/day)</label>
+                <input type="number" id="ac-hours" name="acHours" min="0" max="24" step="0.5" value="4">
+              </div>
+              <div class="form-field">
+                <label for="renewable">Renewable energy usage (%)</label>
+                <input type="range" id="renewable" name="renewable" min="0" max="100" step="5" value="0" aria-describedby="renewable-value">
+                <output id="renewable-value" class="range-output" for="renewable">0%</output>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Food & Lifestyle -->
+          <fieldset class="form-group glass">
+            <legend class="form-legend">
+              <span class="legend-icon" aria-hidden="true">🥗</span>
+              Food &amp; Lifestyle
+            </legend>
+            <div class="form-grid">
+              <div class="form-field form-field-full">
+                <span class="field-label" id="diet-label">Diet type</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="diet-label">
+                  <label class="radio-card">
+                    <input type="radio" name="diet" value="vegetarian" checked>
+                    <span class="radio-card-content">Vegetarian</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="diet" value="eggetarian">
+                    <span class="radio-card-content">Eggetarian</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="diet" value="mixed">
+                    <span class="radio-card-content">Mixed diet</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="diet" value="non-vegetarian">
+                    <span class="radio-card-content">Non-vegetarian</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="food-waste">Weekly food waste (kg)</label>
+                <input type="number" id="food-waste" name="foodWaste" min="0" step="0.1" value="1.5">
+                <span class="field-hint">Estimated discarded food per week</span>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">
+              Calculate My Footprint
+            </button>
+            <button type="reset" class="btn btn-ghost" id="reset-form">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section dashboard-section" aria-labelledby="dashboard-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="dashboard-heading" class="section-title">Your Sustainability Dashboard</h2>
+          <p class="section-desc">Complete the assessment above to unlock your personalized insights.</p>
+        </header>
+
+        <div id="dashboard-empty" class="dashboard-empty glass" role="status">
+          <div class="empty-icon" aria-hidden="true">📊</div>
+          <p>Your dashboard will appear here after you complete the assessment.</p>
+          <a href="#assessment" class="btn btn-primary">Take Assessment</a>
+        </div>
+
+        <div id="dashboard-content" class="dashboard-content hidden" aria-live="polite">
+          <!-- Summary Cards -->
+          <div class="summary-grid">
+            <article class="summary-card glass" aria-labelledby="total-co2-label">
+              <h3 id="total-co2-label" class="card-label">Annual CO₂</h3>
+              <p class="card-value" id="total-yearly">—</p>
+              <p class="card-sub" id="total-monthly">— monthly</p>
+            </article>
+            <article class="summary-card glass" aria-labelledby="highest-source-label">
+              <h3 id="highest-source-label" class="card-label">Highest Source</h3>
+              <p class="card-value card-value-sm" id="highest-source">—</p>
+              <p class="card-sub" id="highest-percent">—</p>
+            </article>
+            <article class="summary-card glass" aria-labelledby="trees-label">
+              <h3 id="trees-label" class="card-label">Trees to Offset</h3>
+              <p class="card-value" id="trees-count">—</p>
+              <p class="card-sub">Annual absorption needed</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <!-- Eco Score -->
+            <article class="eco-score-card glass" aria-labelledby="eco-score-heading">
+              <h3 id="eco-score-heading" class="card-title">Eco Score</h3>
+              <div class="eco-score-ring" role="img" aria-labelledby="eco-score-value eco-rating">
+                <svg viewBox="0 0 120 120" class="score-svg" aria-hidden="true">
+                  <circle class="score-bg" cx="60" cy="60" r="52"></circle>
+                  <circle class="score-progress" id="score-circle" cx="60" cy="60" r="52"></circle>
+                </svg>
+                <div class="score-center">
+                  <span class="score-number" id="eco-score-value">0</span>
+                  <span class="score-max">/ 100</span>
+                </div>
+              </div>
+              <div class="eco-score-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="eco-score-bar" aria-labelledby="eco-score-heading">
+                <div class="eco-score-bar-fill" id="eco-score-bar-fill"></div>
+              </div>
+              <p class="eco-rating" id="eco-rating" aria-live="polite">—</p>
+            </article>
+
+            <!-- Chart -->
+            <article class="chart-card glass" aria-labelledby="breakdown-heading">
+              <h3 id="breakdown-heading" class="card-title">Emission Breakdown</h3>
+              <div class="chart-wrapper">
+                <canvas id="emissions-chart" role="img" aria-label="Pie chart showing carbon emission breakdown by category"></canvas>
+              </div>
+              <ul class="breakdown-legend" id="breakdown-legend" aria-label="Category breakdown"></ul>
+            </article>
+
+            <!-- Smart Assistant -->
+            <article class="assistant-card glass" aria-labelledby="assistant-heading">
+              <div class="assistant-header">
+                <span class="assistant-avatar" aria-hidden="true">🤖</span>
+                <h3 id="assistant-heading" class="card-title">EcoGuide Assistant</h3>
+              </div>
+              <div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+            </article>
+
+            <!-- Weekly Challenge -->
+            <article class="challenge-card glass" aria-labelledby="challenge-heading">
+              <h3 id="challenge-heading" class="card-title">Weekly Sustainability Challenge</h3>
+              <p class="challenge-title" id="challenge-title">—</p>
+              <p class="challenge-text" id="challenge-text">—</p>
+              <p class="challenge-savings">
+                <span class="savings-label">Estimated savings:</span>
+                <span id="challenge-savings" class="savings-value" aria-live="polite">—</span>
+              </p>
+              <div class="challenge-progress">
+                <label for="challenge-checkbox" class="challenge-checkbox-label">
+                  <input type="checkbox" id="challenge-checkbox" name="challengeComplete">
+                  <span>Mark challenge as completed</span>
+                </label>
+                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="challenge-progress-bar">
+                  <div class="progress-fill" id="challenge-progress-fill"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="about-heading" class="section-title">Why EcoGuide AI?</h2>
+          <p class="section-desc">More than a calculator — a decision-making partner for sustainable living.</p>
+        </header>
+        <div class="features-grid">
+          <article class="feature-card glass">
+            <span class="feature-icon" aria-hidden="true">🧠</span>
+            <h3 class="feature-title">Smart Analysis</h3>
+            <p>Context-aware recommendations tailored to your highest emission sources, not generic tips.</p>
+          </article>
+          <article class="feature-card glass">
+            <span class="feature-icon" aria-hidden="true">📈</span>
+            <h3 class="feature-title">Visual Insights</h3>
+            <p>Interactive charts and eco scores make your environmental impact tangible and actionable.</p>
+          </article>
+          <article class="feature-card glass">
+            <span class="feature-icon" aria-hidden="true">🎯</span>
+            <h3 class="feature-title">Weekly Challenges</h3>
+            <p>Personalized sustainability goals with estimated carbon savings to keep you motivated.</p>
+          </article>
+          <article class="feature-card glass">
+            <span class="feature-icon" aria-hidden="true">♿</span>
+            <h3 class="feature-title">Accessible Design</h3>
+            <p>Keyboard navigation, semantic HTML, and high-contrast themes for everyone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-content">
+      <p class="footer-brand">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        EcoGuide AI
+      </p>
+      <p class="footer-tagline">Empowering smarter choices for a greener planet.</p>
+      <p class="footer-copy">&copy; 2026 EcoGuide AI. Built for sustainable awareness.</p>
+    </div>
+  </footer>
+</body>
+</html>
